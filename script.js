@@ -1,0 +1,29 @@
+function play(playerChoice) {
+
+    const choices = ["rock", "paper", "scissors"];
+    const computerChoice = choices[Math.floor(Math.random() * 3)];//proving constant choices where as the computer  choses it in random as the player choses...
+
+    document.getElementById("playerChoice").textContent =
+        "You chose: " + playerChoice;//allows the player to choose the option and the computer to choose the option in random and then it will show the result of the game in the end...
+
+    document.getElementById("computerChoice").textContent =
+        "Computer chose: " + computerChoice;//allows the computer to choose the option in random and then it will show the result of the game in the end...
+
+    let result = "";//declaring a variable result to store the outcome of the game...
+
+    if (playerChoice === computerChoice) {
+        result = "It's a Draw!";//if both the player and the computer choose the same option then it will be a draw...
+    } 
+    else if (
+        (playerChoice === "rock" && computerChoice === "scissors") ||//if the player chooses rock and the computer chooses scissors then the player wins...
+        (playerChoice === "paper" && computerChoice === "rock") ||//if the player chooses paper and the computer chooses rock then the player wins...
+        (playerChoice === "scissors" && computerChoice === "paper")//if the player chooses scissors and the computer chooses paper then the player wins...
+    ) {
+        result = "You Win! 🎉";
+    } 
+    else {
+        result = "You Lose! 😢";
+    }
+
+    document.getElementById("winner").textContent = result;//displaying the result of the game in the end...
+}
